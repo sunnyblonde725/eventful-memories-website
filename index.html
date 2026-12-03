@@ -118,6 +118,7 @@
       <button class="carousel-btn carousel-btn--next" id="carousel-next" aria-label="Next testimonial">&#8250;</button>
     </div>
     <div class="carousel-dots" id="carousel-dots"></div>
+    <button class="carousel-pause-btn" id="carousel-pause" aria-label="Pause testimonials">&#10073;&#10073;</button>
   </section>
 
   <section id="about">
@@ -184,7 +185,22 @@
       document.getElementById("carousel-prev").addEventListener("click", function () { goTo(idx - 1); });
       document.getElementById("carousel-next").addEventListener("click", function () { goTo(idx + 1); });
 
-      setInterval(function () { goTo(idx + 1); }, 6000);
+      let timer = setInterval(function () { goTo(idx + 1); }, 6000);
+      const pauseBtn = document.getElementById("carousel-pause");
+      let playing = true;
+
+      pauseBtn.addEventListener("click", function () {
+        playing = !playing;
+        if (playing) {
+          timer = setInterval(function () { goTo(idx + 1); }, 6000);
+          pauseBtn.innerHTML = "&#10073;&#10073;";
+          pauseBtn.setAttribute("aria-label", "Pause testimonials");
+        } else {
+          clearInterval(timer);
+          pauseBtn.innerHTML = "&#9654;";
+          pauseBtn.setAttribute("aria-label", "Play testimonials");
+        }
+      });
     })();
   </script>
 </body>
