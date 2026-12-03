@@ -83,9 +83,9 @@ function renderGrid() {
     const isToday = iso === today;
     const isSelected = iso === cal.selected;
 
-    // Only Fridays (5) and Saturdays (6) are bookable right now
+    // All days except Sunday (0) are bookable
     const dow = new Date(iso + "T12:00:00").getDay();
-    const bookableDay = dow === 5 || dow === 6;
+    const bookableDay = dow !== 0;
 
     let state = "available";
     if (!past && !cal.loading) state = bookableDay ? getState(iso) : "unavailable";
